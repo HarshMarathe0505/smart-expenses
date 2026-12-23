@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>tests</title><pre id="out">running…</pre>
+<!-- Smart Expenses | Made by Harsh Marathe | Copyright (c) 2026 Harsh Marathe | MIT License -->
+<!-- Browser runner for tests/shared.test.js, for machines without Node. Serve the project folder and open /tests/harness.html -->
+<script>window.module = { exports: {} };</script>
+<script src="../extension/shared.js"></script>
+<script>
+(async () => {
+  const S = module.exports, results = [], queue = [], show = v => JSON.stringify(v);
+  const assert = { equal: (a, b) => { if (a != b) throw new Error(show(a) + ' != ' + show(b)); }, deepEqual: (a, b) => { if (show(a) !== show(b)) throw new Error(show(a) + ' !== ' + show(b)); },
+    ok: v => { if (!v) throw new Error('not ok: ' + show(v)); }, match: (s, r) => { if (!r.test(s)) throw new Error(show(s) + ' !~ ' + r); },
+    doesNotMatch: (s, r) => { if (r.test(s)) throw new Error(show(s) + ' ~ ' + r); } };
+  const test = (name, fn) => queue.push([name, fn]);
+  const src = await (await fetch('shared.test.js', { cache: 'no-store' })).text();
+  const fs = { readFileSync: p => { const x = new XMLHttpRequest(); x.open('GET', 'fixtures/' + p.split('/').pop(), false); x.send(); return x.responseText; } }, path = { join: (...a) => a.join('/') };
+  new Function('require', 'process', '__dirname', src)(n => (n === 'node:test' ? test : n === 'node:assert' ? assert : n === 'node:fs' ? fs : n === 'node:path' ? path : S), { env: {} }, '');
+  for (const [name, fn] of queue) { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ' -> ' + e.message); } }
+  document.getElementById('out').textContent = results.join('\n') + '\n' + results.filter(r => r.startsWith('FAIL')).length + ' failed of ' + results.length;
+})();
+</script>
+<!-- Made by Harsh Marathe -->

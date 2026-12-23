@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Mock shop</title>
+<!-- Smart Expenses | Made by Harsh Marathe | Copyright (c) 2026 Harsh Marathe | MIT License -->
+<!-- Manual fixture: loads the real content scripts against a fake shop. Open /tests/mock-shop.html?mode=pdp|checkout|orders&p=/dp/1 -->
+<script type="application/ld+json">{"@type":"Product","name":"boAt Rockerz 450 Bluetooth On Ear Headphones with Mic, Upto 15 Hours Playback, 40MM Drivers, Padded Ear Cushions (Luscious Black)","brand":{"name":"boAt"},"image":"https://m.media-amazon.com/images/I/61cIHzCDl6L._AC_UY218_.jpg","offers":{"price":"1299","seller":{"name":"RetailNet"}},"aggregateRating":{"ratingValue":"4.1","ratingCount":"48210"}}</script>
+<style>body{font:14px system-ui;margin:24px;max-width:640px}</style>
+<div id="app"></div>
+<script>window.module = { exports: {} };</script>
+<script src="../extension/shared.js"></script>
+<script src="../extension/panelcss.js"></script>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'pdp', now = Date.now();
+const app = document.getElementById('app');
+if (mode === 'pdp') app.innerHTML = '<span id="productTitle">boAt Rockerz 450 Bluetooth On Ear Headphones with Mic, Upto 15 Hours Playback, 40MM Drivers, Padded Ear Cushions (Luscious Black)</span><div id="corePriceDisplay_desktop_feature_div"><span class="a-price"><span class="a-offscreen">₹1,299</span></span></div><div class="basisPrice"><span class="a-offscreen">₹3,990</span></div><div id="merchant-info">Sold by RetailNet and Fulfilled by Amazon.</div><ul><li>Bank Offer: 10% instant discount up to ₹1,000 on HDFC Bank Credit Card</li><li>No Cost EMI available on select cards from ₹433/month</li></ul>';
+if (mode === 'checkout') {
+  app.innerHTML = '<h2>Cart</h2><div id="sum"><span>Item total</span> <span>₹2,000</span></div><div id="tot"><span>Order Total</span> <span id="amt">₹2,000</span></div><div class="cp"><input placeholder="Enter coupon code"><button id="ap">Apply</button><button id="rm" hidden>Remove</button></div><p>Use code NEWUSER500 at checkout</p>';
+  const cut = { SAVE200: 200, NEWUSER500: 500, WEAK50: 50 }, amt = document.getElementById('amt'), inp = document.querySelector('input');
+  document.getElementById('ap').onclick = () => setTimeout(() => { const c = cut[inp.value.toUpperCase()]; amt.textContent = '₹' + (2000 - (c || 0)).toLocaleString('en-IN'); document.getElementById('rm').hidden = !c; }, 300);
+  document.getElementById('rm').onclick = () => { amt.textContent = '₹2,000'; document.getElementById('rm').hidden = true; inp.value = ''; };
+}
+if (mode === 'orders') app.innerHTML = '<div class="order-card">Order placed\n 12 November 2026\nTotal\n ₹1,299.00\nOrder # 402-1234567-7654321<a href="/dp/B0TEST">Puma running shoes</a></div><div class="order-card">Order placed\n 3 October 2026\nTotal\n ₹499.00\nOrder # 402-7654321-1234567<a href="/dp/B0TWO">Cotton kurta</a></div>';
+
+const S = module.exports, store = S.DEFAULTS(), events = [];
+store.coupons = [{ id: 'c1', code: 'SAVE200', plat: 'Amazon', note: '', used: 0, fails: 0, saved: 0 }, { id: 'c2', code: 'WEAK50', plat: '', note: '', used: 0, fails: 0, saved: 0 }, { id: 'c3', code: 'DEAD', plat: 'Amazon', note: '', used: 0, fails: 0, saved: 0 }];
+store.budget = { total: 8000, cats: {} };
+const url = location.origin + location.pathname;
+store.seen = [{ url, title: 'boAt Rockerz 450 Bluetooth On Ear Headphones with Mic, Upto 15 Hours Playback, 40MM Drivers, Padded Ear Cushions (Luscious Black)', plat: 'Amazon', brand: 'boAt', price: 1299, mrp: 3990, t: now, risk: { t: 0, lvl: 'ok', lab: 'No warning signs' },
+  hist: [{ t: now - 80 * DAY, p: 1999 }, { t: now - 50 * DAY, p: 1799 }, { t: now - 30 * DAY, p: 1699 }, { t: now - 9 * DAY, p: 1499 }, { t: now - 2 * DAY, p: 1299 }] }];
+const fx = async n => (await fetch('fixtures/' + n, { cache: 'no-store' })).text();
+// Compare runs the real parser and matcher on real saved search pages; the network fetch is the only part replaced.
+async function fakeCompare(rec) {
+  const pages = { Flipkart: await fx('flipkart.html'), Croma: await fx('croma.html') }, shops = [];
+  for (const shop of Object.keys(SEARCH).filter(p => p !== rec.plat)) {
+    const all = pages[shop] ? S.parseResults(shop, pages[shop]) : [], items = S.pickMatches(rec, all);
+    shops.push({ shop, url: SEARCH[shop]('x'), status: !all.length ? 'unreadable' : items.length ? 'ok' : 'none', items });
+  }
+  return { ok: true, at: Date.now(), query: S.shopQuery(rec), shops };
+}
+window.chrome = { runtime: { getURL: p => '../extension/' + p, sendMessage: async m => {
+  if (m.type === 'compare') return fakeCompare(m.rec); const r = S.applyOp(store, m.op, m.p); Object.keys(r.data).forEach(k => (store[k] = r.data[k])); events.push(m.op); window.__ops = events; return r.result; }, onMessage: { addListener() {} } },
+  storage: { local: { get: async () => JSON.parse(JSON.stringify(store)), set: async v => Object.assign(store, v) }, onChanged: { addListener() {} } } };
+window.__store = store;
+(async () => {
+  for (const f of ['content.js', 'coupon.js', 'orders.js']) {
+    let src = await (await fetch('../extension/' + f, { cache: 'no-store' })).text();
+    src = src.replace("platformOf(location.hostname)", "'Amazon'").replace("CHECKOUT.test(location.pathname)", mode === 'checkout').replace("ORDERS.test(location.pathname)", mode === 'orders');
+    if (f === 'content.js') src = src.replace("PDP[plat].test(location.pathname + location.search)", mode === 'pdp');
+    new Function(src)();
+  }
+})();
+</script>
+<!-- Made by Harsh Marathe -->

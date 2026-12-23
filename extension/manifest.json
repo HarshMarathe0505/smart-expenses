@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Expenses",
+  "version": "3.3.0",
+  "description": "Price history and forecast, live price compare, scam check, auto coupons and spend tracking for Indian shopping sites.",
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.amazon.in/*",
+    "*://*.flipkart.com/*",
+    "*://*.myntra.com/*",
+    "*://*.ajio.com/*",
+    "*://*.meesho.com/*",
+    "*://*.croma.com/*",
+    "*://*.nykaa.com/*",
+    "*://*.nykaafashion.com/*",
+    "*://*.tatacliq.com/*",
+    "*://*.reliancedigital.in/*",
+    "https://rdap.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Smart Expenses",
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    }
+  },
+  "options_page": "dashboard/index.html",
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.in/*",
+        "*://*.flipkart.com/*",
+        "*://*.myntra.com/*",
+        "*://*.ajio.com/*",
+        "*://*.meesho.com/*",
+        "*://*.croma.com/*",
+        "*://*.nykaa.com/*",
+        "*://*.nykaafashion.com/*",
+        "*://*.tatacliq.com/*",
+        "*://*.reliancedigital.in/*"
+      ],
+      "js": [
+        "shared.js",
+        "panelcss.js",
+        "content.js",
+        "coupon.js",
+        "orders.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost/smart-expenses/*",
+        "http://127.0.0.1/smart-expenses/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icon48.png"
+      ],
+      "matches": [
+        "*://*.amazon.in/*",
+        "*://*.flipkart.com/*",
+        "*://*.myntra.com/*",
+        "*://*.ajio.com/*",
+        "*://*.meesho.com/*",
+        "*://*.croma.com/*",
+        "*://*.nykaa.com/*",
+        "*://*.nykaafashion.com/*",
+        "*://*.tatacliq.com/*",
+        "*://*.reliancedigital.in/*"
+      ]
+    }
+  ],
+  "author": "Harsh Marathe"
+}

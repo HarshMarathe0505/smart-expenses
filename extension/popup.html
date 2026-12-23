@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Smart Expenses | Made by Harsh Marathe | Copyright (c) 2026 Harsh Marathe | MIT License -->
+<html lang="en"><head><meta charset="utf-8"><title>Smart Expenses</title>
+<link rel="stylesheet" href="theme.css"><style>
+body{width:400px;min-height:320px;max-height:600px;margin:0;background:var(--page);color:var(--ink);font:14px/1.5 var(--font);font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;background:var(--grad);color:#fff}header img{width:30px;height:30px;border-radius:10px}header b{flex:1;font-size:16px}
+header button{background:rgba(255,255,255,.18);border:0;color:#fff;padding:6px 12px;border-radius:99px;font-size:12.5px}header button:hover{background:rgba(255,255,255,.3)}
+nav{display:flex;gap:2px;padding:0 12px 12px;background:var(--grad)}nav button{flex:1;border:0;background:none;color:rgba(255,255,255,.78);padding:7px 4px;border-radius:99px;font-size:13px}nav button:hover{background:rgba(255,255,255,.12)}nav button[aria-selected=true]{background:#fff;color:#3e2be0;font-weight:700}
+#v{padding:14px 14px 16px}h1{font-size:32px;line-height:1.1;letter-spacing:-.03em;margin:0;font-weight:800}h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:16px 0 8px}p{margin:6px 0}.mute{color:var(--mute);font-size:12.5px}s{font-size:14px;color:var(--mute);font-weight:400;letter-spacing:0}
+.card{background:var(--surface);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+.prod{display:flex;gap:12px;align-items:center}.prod img{width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;border:1px solid var(--line)}.prod p{margin:2px 0 0;color:var(--mute);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.off{font-size:11.5px;font-weight:700;color:var(--ok);background:var(--okbg);padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:middle}
+.verdict{background:var(--tonebg);color:var(--tone);border-radius:var(--r);padding:12px 14px;margin-bottom:10px}.verdict strong{display:block;font-size:16px;line-height:1.3}.verdict span{color:var(--ink);opacity:.85;font-size:13px}.tone{color:var(--tone);font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.grid .card{margin:0}.big{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.k{font-size:12px;color:var(--mute)}
+.row{display:flex;gap:8px;margin:10px 0 0;align-items:center}.row input{flex:1}.row .p{flex:1}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}.li button{padding:4px 12px;font-size:12.5px;border-radius:99px}.meta{font-size:12px}
+.empty{color:var(--mute);text-align:center;padding:28px 12px}.meter{margin:14px 0}
+.ck{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.ck:first-child{border-top:0}.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--tone);background:var(--tonebg);font-size:12px;font-weight:800}.ck b{display:block;font-size:13.5px}.ck span{color:var(--mute);font-size:12.5px}
+</style></head>
+<body>
+<header><img src="icon48.png" alt=""><b>Smart Expenses</b><button id="dash">Dashboard</button></header>
+<nav role="tablist"><button role="tab" data-t="page">This page</button><button role="tab" data-t="drops">Drops</button><button role="tab" data-t="site">Site check</button><button role="tab" data-t="month">Month</button></nav>
+<div id="v"></div>
+<script src="shared.js"></script><script src="popup.js"></script>
+</body></html>
+<!-- Made by Harsh Marathe -->
